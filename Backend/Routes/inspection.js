@@ -9,15 +9,19 @@ router.use(authMiddleware, requireRole('Inspector'));
  * @swagger
  * tags:
  *   name: Inspection
- *   description: Endpoints réservés aux inspecteurs
+ *   description: Endpoints réservés aux inspecteurs — scan UHF et gestion des constats
  */
 
 /**
  * @swagger
  * /api/inspection/verify-scan:
  *   post:
- *     summary: Vérifier les tags UHF scannés contre la base de données
- *     description: Compare la liste des tags scannés sur le terrain avec les tags enregistrés dans la ferme. Retourne les tags inconnus et les tags manquants.
+ *     summary: Vérifier les animaux scannés via UHF longue portée
+ *     description: |
+ *       L'inspecteur utilise un lecteur UHF longue portée pour détecter tous les tags
+ *       dans un rayon de plusieurs mètres. Cette route compare les tags détectés avec
+ *       les animaux enregistrés en base de données pour la ferme concernée.
+ *       Retourne : nombre d'animaux détectés, tags inconnus (non déclarés), tags manquants.
  *     tags: [Inspection]
  *     security:
  *       - bearerAuth: []
@@ -29,7 +33,7 @@ router.use(authMiddleware, requireRole('Inspector'));
  *             $ref: '#/components/schemas/VerifyScanRequest'
  *     responses:
  *       200:
- *         description: Rapport de vérification
+ *         description: Rapport de vérification UHF
  *         content:
  *           application/json:
  *             schema:
@@ -53,8 +57,10 @@ router.post('/verify-scan', ctrl.verifyScan);
  * @swagger
  * /api/inspection/confirm:
  *   post:
- *     summary: Confirmer un inventaire de ferme
- *     description: Crée une inspection de type Inventaire avec statut Resolved. Utilisé après que l'inspecteur valide que le comptage est correct.
+ *     summary: Confirmer l'inventaire d'une ferme
+ *     description: |
+ *       Après vérification UHF, l'inspecteur confirme que le compte est correct.
+ *       Crée automatiquement une inspection de type Inventaire avec statut Resolved.
  *     tags: [Inspection]
  *     security:
  *       - bearerAuth: []
@@ -68,7 +74,6 @@ router.post('/verify-scan', ctrl.verifyScan);
  *             properties:
  *               farmId:
  *                 type: integer
- *                 description: ID de la ferme à confirmer
  *                 example: 1
  *     responses:
  *       200:
@@ -101,8 +106,11 @@ router.post('/confirm', ctrl.confirmCheck);
  * @swagger
  * /api/inspection/declare:
  *   post:
- *     summary: Déclarer une inspection / constat
- *     description: Crée une nouvelle inspection avec statut Pending. Peut être liée à un animal spécifique via animalId.
+ *     summary: Déclarer un constat / inspection
+ *     description: |
+ *       Crée un constat officiel sur le terrain. Le statut initial est Pending.
+ *       Peut être lié à un animal spécifique via animalId.
+ *       Types disponibles : General, Sanitaire, Fraude, Inventaire.
  *     tags: [Inspection]
  *     security:
  *       - bearerAuth: []
@@ -130,5 +138,20 @@ router.post('/confirm', ctrl.confirmCheck);
  *               $ref: '#/components/schemas/Error'
  */
 router.post('/declare', ctrl.declare);
+
+
+/**
+ * @swagger
+ * /api/inspection/my:
+ *   get:
+ *     summary: Mes inspections (inspecteur connecté)
+ *     tags: [Inspection]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Liste des inspections de l'inspecteur connecté
+ */
+router.get('/my', ctrl.myInspections);
 
 module.exports = router;

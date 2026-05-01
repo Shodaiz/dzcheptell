@@ -1,7 +1,7 @@
 const multer = require('multer');
 const path   = require('path');
 const fs     = require('fs');
-const db     = require('../config/db');
+const db     = require('../Config/Db');
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const MAX_IMAGES    = 5;

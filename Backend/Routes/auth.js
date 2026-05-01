@@ -36,7 +36,7 @@ const ctrl    = require('../Controllers/AuthController');
  */
 router.post('/login', ctrl.login);
 
-/**
+/** 
  * @swagger
  * /api/auth/register:
  *   post:

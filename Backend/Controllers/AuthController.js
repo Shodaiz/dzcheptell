@@ -1,6 +1,6 @@
 const bcrypt     = require('bcryptjs');
 const jwt        = require('jsonwebtoken');
-const db         = require('../config/db');
+const db         = require('../Config/Db');
 const { maskEmail } = require('../utils/helpers');
 
 // POST /api/auth/login

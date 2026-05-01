@@ -9,7 +9,7 @@ router.use(authMiddleware, requireRole('Farmer'));
  * @swagger
  * tags:
  *   name: Farmer
- *   description: Endpoints réservés aux agriculteurs
+ *   description: Endpoints réservés aux agriculteurs — un farmer gère une seule ferme
  */
 
 /**
@@ -17,6 +17,7 @@ router.use(authMiddleware, requireRole('Farmer'));
  * /api/farmer/scan/{rfidCode}:
  *   get:
  *     summary: Scanner un animal via son tag RFID
+ *     description: Retourne les informations complètes de l'animal. Vérifie que l'animal appartient bien à la ferme du farmer connecté.
  *     tags: [Farmer]
  *     security:
  *       - bearerAuth: []
@@ -35,9 +36,17 @@ router.use(authMiddleware, requireRole('Farmer'));
  *             schema:
  *               $ref: '#/components/schemas/AnimalResponse'
  *       403:
- *         description: Cet animal ne vous appartient pas
+ *         description: Cet animal n'appartient pas à votre ferme
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
  *       404:
  *         description: Animal non trouvé
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
  */
 router.get('/scan/:rfidCode', ctrl.scanAnimal);
 
@@ -45,13 +54,13 @@ router.get('/scan/:rfidCode', ctrl.scanAnimal);
  * @swagger
  * /api/farmer/animals:
  *   get:
- *     summary: Liste tous les animaux du farmer connecté
+ *     summary: Lister tous les animaux de la ferme du farmer connecté
  *     tags: [Farmer]
  *     security:
  *       - bearerAuth: []
  *     responses:
  *       200:
- *         description: Liste des animaux
+ *         description: Liste des animaux de la ferme
  *         content:
  *           application/json:
  *             schema:
@@ -65,7 +74,14 @@ router.get('/animals', ctrl.getMyAnimals);
  * @swagger
  * /api/farmer/animals:
  *   post:
- *     summary: Créer un nouvel animal
+ *     summary: Ajouter un animal à la ferme
+ *     description: |
+ *       Crée un nouvel animal dans la ferme unique du farmer connecté.
+ *       La ferme est déterminée automatiquement — il n'est pas nécessaire de fournir un farmId.
+ *       Champs obligatoires : species.
+ *       Champs optionnels : rfidCode, gender, birthDate, weight, notes.
+ *       Si rfidCode est fourni, un tag RFID UHF est créé ou réutilisé automatiquement.
+ *       Retourne l'id et le rfidCode de l'animal créé.
  *     tags: [Farmer]
  *     security:
  *       - bearerAuth: []
@@ -74,19 +90,20 @@ router.get('/animals', ctrl.getMyAnimals);
  *       content:
  *         application/json:
  *           schema:
- *             $ref: '#/components/schemas/AnimalInput'
+ *             $ref: '#/components/schemas/CreateAnimalRequest'
  *     responses:
  *       201:
  *         description: Animal créé avec succès
  *         content:
  *           application/json:
  *             schema:
- *               type: object
- *               properties:
- *                 message:  { type: string }
- *                 animalId: { type: integer }
+ *               $ref: '#/components/schemas/CreateAnimalResponse'
  *       400:
  *         description: species manquant ou ferme introuvable
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
  */
 router.post('/animals', ctrl.createAnimal);
 
@@ -95,6 +112,7 @@ router.post('/animals', ctrl.createAnimal);
  * /api/farmer/animals/{id}:
  *   put:
  *     summary: Modifier un animal existant
+ *     description: Tous les champs sont optionnels — seuls ceux fournis seront mis à jour. L'animal doit appartenir à la ferme du farmer connecté.
  *     tags: [Farmer]
  *     security:
  *       - bearerAuth: []
@@ -104,16 +122,27 @@ router.post('/animals', ctrl.createAnimal);
  *         required: true
  *         schema:
  *           type: integer
+ *         description: ID de l'animal à modifier
  *     requestBody:
  *       content:
  *         application/json:
  *           schema:
- *             $ref: '#/components/schemas/AnimalInput'
+ *             $ref: '#/components/schemas/UpdateAnimalRequest'
  *     responses:
  *       200:
  *         description: Animal modifié avec succès
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message: { type: string }
  *       404:
  *         description: Animal non trouvé ou accès refusé
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
  */
 router.put('/animals/:id', ctrl.updateAnimal);
 
@@ -122,6 +151,7 @@ router.put('/animals/:id', ctrl.updateAnimal);
  * /api/farmer/animals/{id}:
  *   delete:
  *     summary: Supprimer un animal
+ *     description: L'animal doit appartenir à la ferme du farmer connecté.
  *     tags: [Farmer]
  *     security:
  *       - bearerAuth: []
@@ -134,8 +164,18 @@ router.put('/animals/:id', ctrl.updateAnimal);
  *     responses:
  *       200:
  *         description: Animal supprimé avec succès
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message: { type: string }
  *       404:
  *         description: Animal non trouvé ou accès refusé
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
  */
 router.delete('/animals/:id', ctrl.deleteAnimal);
 

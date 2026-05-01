@@ -1,4 +1,4 @@
-const db = require('../config/db');
+const db = require('../Config/Db');
 
 // GET /api/vet/farms
 exports.getAllFarms = async (req, res) => {

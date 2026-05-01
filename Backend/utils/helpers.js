@@ -4,4 +4,4 @@ function maskEmail(email) {
     return (local.length <= 2 ? '***' : local[0] + '***') + '@' + domain;
   }
   
-  module.exports = { maskEmail };
+  module.exports = { maskEmail };  
