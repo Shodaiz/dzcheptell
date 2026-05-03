@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xargs grep *)",
+      "Bash(npm run *)",
+      "Read(//c/Users/pc/.claude/skills/ui-ux-pro-max/**)",
+      "Bash(python scripts/search.py \"government livestock tracking admin dashboard SaaS professional\" --design-system -p \"DZCheptel Admin\" -f markdown)",
+      "Bash(sed -i 's/.inspections-container { padding: 30px; background-color: var\\(--c-bg-page\\); min-height: 100vh; }/.inspections-container { background: transparent; }/' src/views/FraudManagement.vue)",
+      "Bash(sed -i 's/.main-content { background: #f8fafb; padding: 30px; min-height: 100vh; }/.main-content { background: transparent; }/' src/views/GestionSubventions.vue)",
+      "Bash(sed -i 's/.movements-container { padding: 30px; background-color: var\\(--c-bg-page\\); min-height: 100vh; }/.movements-container { background: transparent; }/' src/views/GestionMouvements.vue)",
+      "Bash(sed -i 's/.main-content { background: #f8fafb; padding: 30px; min-height: 100vh; }/.main-content { background: transparent; }/' src/views/GestionFermes.vue)",
+      "Bash(mysql -u root -p\"Q7v!pA3rXz#9mT2s\" dz_cheptel_db_1 -e \"DESCRIBE inspections;\")",
+      "Bash(powershell -Command \"& 'C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe' -u root '-pQ7v!pA3rXz#9mT2s' dz_cheptel_db_1 -e 'DESCRIBE inspections;'\")",
+      "Bash(powershell -Command \"& 'C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe' -u root '-pQ7v!pA3rXz#9mT2s' dz_cheptel_db_1 -e 'SELECT id, farm_id, animal_id FROM inspections LIMIT 5;'\")",
+      "Bash(powershell -Command \"& 'C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe' -u root '-pQ7v!pA3rXz#9mT2s' dz_cheptel_db_1 -e 'SELECT old_values, new_values FROM audit_logs ORDER BY created_at DESC LIMIT 3;'\")",
+      "Bash(powershell -Command \"& 'C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe' -u root '-pQ7v!pA3rXz#9mT2s' dz_cheptel_db_1 -e 'SELECT action, entity_type FROM audit_logs ORDER BY created_at DESC LIMIT 5;'\")",
+      "Bash(powershell -Command \"& 'C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe' -u root '-pQ7v!pA3rXz#9mT2s' dz_cheptel_db_1 -e 'SELECT id, action, entity_type, old_values, new_values FROM audit_logs ORDER BY created_at DESC LIMIT 5;'\")",
+      "Bash(powershell -Command \"& 'C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe' -u root '-pQ7v!pA3rXz#9mT2s' dz_cheptel_db_1 -e 'SELECT id, action, entity_type, old_values, new_values FROM audit_logs WHERE action IN \\(\\\\\"CREATE\\\\\",\\\\\"DELETE\\\\\"\\) ORDER BY created_at DESC LIMIT 5;'\")",
+      "Bash(powershell -Command \"& 'C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe' -u root '-pQ7v!pA3rXz#9mT2s' dz_cheptel_db_1 -e \\\\\"SELECT id, action, entity_type, SUBSTRING\\(old_values,1,200\\) as old_v, SUBSTRING\\(new_values,1,200\\) as new_v FROM audit_logs WHERE action != 'UPDATE' ORDER BY created_at DESC LIMIT 5;\\\\\"\")",
+      "Bash(grep -E \"\\\\.\\(java\\)$\")",
+      "Bash(python generate.py)",
+      "Bash(python -c ' *)",
+      "Bash(mvn -q -o compile)",
+      "Read(//c/Users/pc/.m2/repository/org/springframework/boot/spring-boot-starter-aop//**)",
+      "Read(//c/Users/pc/.m2/repository/org/springframework/boot/spring-boot-starter-data-jpa//**)",
+      "Read(//c/Users/pc/.m2/repository/org/aspectj/aspectjweaver//**)",
+      "Read(//c/Users/pc/.m2/repository/org/springframework/boot//**)",
+      "Read(//c/Users/pc/.m2/repository/org/springframework/spring-aop//**)",
+      "Bash(mysql -u root -pQ7v!pA3rXz#9mT2s dz_cheptel_db_1)",
+      "PowerShell($env:MYSQL_PWD = 'Q7v!pA3rXz#9mT2s'; & 'mysql' -u root dz_cheptel_db_1 '-e' 'SHOW TRIGGERS;' 2>&1 | Select-Object -First 5)",
+      "Read(//c/Program Files/MySQL/**)",
+      "Read(//c/obsidian vaults/claude-brain/wiki/**)"
+    ]
+  }
+}

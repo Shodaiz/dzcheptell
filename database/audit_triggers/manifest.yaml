@@ -1,0 +1,254 @@
+# Audit triggers manifest
+# Source of truth for all 16 audited tables.
+# To regenerate triggers: python generate.py
+# To check drift against the live DB: python generate.py --check
+#
+# Per-column flags:
+#   audit: false        -> column is excluded from JSON entirely (security/junk)
+#   insert_only: true   -> column appears in INSERT/DELETE JSON but not in UPDATE diff
+#                          (used for created_at — the value never meaningfully "changes")
+#   db_managed: true    -> column is managed by the DB (DEFAULT/ON UPDATE) — value is
+#                          read at trigger time from NEW/OLD; appears in UPDATE only when
+#                          other fields changed (matches old listener behavior)
+#   pk: true            -> primary key (id) — included in INSERT/DELETE, never in UPDATE diff
+
+tables:
+
+  - table: users
+    entity_type: User
+    has_updated_at: true
+    columns:
+      - {name: id,                    pk: true}
+      - {name: username}
+      - {name: email}
+      - {name: password,              audit: false, reason: security}
+      - {name: first_name}
+      - {name: last_name}
+      - {name: phone}
+      - {name: role}
+      - {name: is_active}
+      - {name: created_at,            insert_only: true}
+      - {name: updated_at,            db_managed: true}
+      - {name: reset_code,            audit: false, reason: security}
+      - {name: reset_code_expiration, audit: false, reason: security}
+
+  - table: farms
+    entity_type: Farm
+    has_updated_at: true
+    columns:
+      - {name: id,           pk: true}
+      - {name: owner_id}
+      - {name: name}
+      - {name: location}
+      - {name: latitude}
+      - {name: longitude}
+      - {name: capacity}
+      - {name: status}
+      - {name: is_verified}
+      - {name: created_at,   insert_only: true}
+      - {name: updated_at,   db_managed: true}
+
+  - table: rfid_tags
+    entity_type: RfidTag
+    has_updated_at: false
+    columns:
+      - {name: id,         pk: true}
+      - {name: rfid_code}
+      - {name: tag_type}
+      - {name: tag_status}
+      - {name: created_at, insert_only: true}
+
+  - table: animals
+    entity_type: Animal
+    has_updated_at: true
+    columns:
+      - {name: id,                  pk: true}
+      - {name: rfid_tag_id}
+      - {name: owner_id}
+      - {name: farm_id}
+      - {name: species}
+      - {name: breed}
+      - {name: gender}
+      - {name: birth_date}
+      - {name: birth_place}
+      - {name: acquisition_place}
+      - {name: weight}
+      - {name: origin_type}
+      - {name: life_status}
+      - {name: health_status}
+      - {name: reproduction_status}
+      - {name: vaccination_status}
+      - {name: mother_id}
+      - {name: father_id}
+      - {name: notes}
+      - {name: created_at,          insert_only: true}
+      - {name: updated_at,          db_managed: true}
+
+  - table: movements
+    entity_type: Movement
+    has_updated_at: false
+    columns:
+      - {name: id,              pk: true}
+      - {name: animal_id}
+      - {name: from_farm_id}
+      - {name: to_farm_id}
+      - {name: reason}
+      - {name: move_date}
+      - {name: approved_by}
+      - {name: approval_status}
+      - {name: notes}
+      - {name: created_at,      insert_only: true}
+
+  - table: health_records
+    entity_type: HealthRecord
+    has_updated_at: true
+    columns:
+      - {name: id,              pk: true}
+      - {name: animal_id}
+      - {name: veterinarian_id}
+      - {name: record_type}
+      - {name: diagnosis}
+      - {name: symptoms}
+      - {name: treatment_plan}
+      - {name: visit_date}
+      - {name: next_visit_date}
+      - {name: is_validated}
+      - {name: geo_latitude}
+      - {name: geo_longitude}
+      - {name: notes}
+      - {name: created_at,      insert_only: true}
+      - {name: updated_at,      db_managed: true}
+
+  - table: vaccinations
+    entity_type: Vaccination
+    has_updated_at: false
+    columns:
+      - {name: id,                pk: true}
+      - {name: health_record_id}
+      - {name: vaccine_name}
+      - {name: vaccine_type}
+      - {name: manufacturer}
+      - {name: batch_number}
+      - {name: dose}
+      - {name: expiration_date}
+      - {name: next_dose_date}
+      - {name: administered_by}
+      - {name: created_at,        insert_only: true}
+
+  - table: subsidies
+    entity_type: Subsidy
+    has_updated_at: true
+    columns:
+      - {name: id,             pk: true}
+      - {name: animal_id}
+      - {name: amount}
+      - {name: subsidy_type}
+      - {name: status}
+      - {name: request_date}
+      - {name: approved_date}
+      - {name: paid_date}
+      - {name: approved_by}
+      - {name: notes}
+      - {name: created_at,     insert_only: true}
+      - {name: updated_at,     db_managed: true}
+
+  - table: inspections
+    entity_type: Inspection
+    has_updated_at: true
+    columns:
+      - {name: id,                pk: true}
+      - {name: inspector_id}
+      - {name: farm_id}
+      - {name: inspection_date}
+      - {name: constat_type}
+      - {name: result}
+      - {name: description}
+      - {name: scanned_count}
+      - {name: registered_count}
+      - {name: difference,        audit: false, reason: generated_column}
+      - {name: status}
+      - {name: resolved_at}
+      - {name: resolved_by}
+      - {name: notes}
+      - {name: created_at,        insert_only: true}
+      - {name: updated_at,        db_managed: true}
+
+  - table: inspection_missing_tags
+    entity_type: InspectionMissingTag
+    has_updated_at: false
+    columns:
+      - {name: id,            pk: true}
+      - {name: inspection_id}
+      - {name: tag_id}
+
+  - table: inspection_unknown_tags
+    entity_type: InspectionUnknownTag
+    has_updated_at: false
+    columns:
+      - {name: id,            pk: true}
+      - {name: inspection_id}
+      - {name: tag_id}
+
+  - table: inspection_images
+    entity_type: InspectionImage
+    has_updated_at: false
+    columns:
+      - {name: id,            pk: true}
+      - {name: inspection_id}
+      - {name: image_url}
+      - {name: image_type}
+      - {name: created_at,    insert_only: true}
+
+  - table: scan_sessions
+    entity_type: ScanSession
+    has_updated_at: false
+    columns:
+      - {name: id,                pk: true}
+      - {name: controller_id}
+      - {name: farm_id}
+      - {name: session_date}
+      - {name: total_scanned}
+      - {name: total_registered}
+      - {name: difference,        audit: false, reason: generated_column}
+      - {name: is_consistent}
+      - {name: status}
+      - {name: confirmed_at}
+      - {name: notes}
+      - {name: created_at,        insert_only: true}
+
+  - table: scanned_tags
+    entity_type: ScannedTag
+    has_updated_at: false
+    columns:
+      - {name: id,              pk: true}
+      - {name: scan_session_id}
+      - {name: tag_id}
+      - {name: scanned_at,      insert_only: true}
+
+  - table: notifications
+    entity_type: Notification
+    has_updated_at: false
+    columns:
+      - {name: id,         pk: true}
+      - {name: user_id}
+      - {name: title}
+      - {name: body}
+      - {name: type}
+      - {name: is_read}
+      - {name: animal_id}
+      - {name: farm_id}
+      - {name: created_at, insert_only: true}
+
+  - table: animal_status_history
+    entity_type: AnimalStatusHistory
+    has_updated_at: false
+    columns:
+      - {name: id,                pk: true}
+      - {name: animal_id}
+      - {name: changed_by}
+      - {name: old_life_status}
+      - {name: new_life_status}
+      - {name: old_health_status}
+      - {name: new_health_status}
+      - {name: reason}
+      - {name: changed_at,        insert_only: true}
