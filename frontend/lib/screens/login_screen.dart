@@ -406,6 +406,7 @@ class _LoginScreenState extends State<LoginScreen>
                             color: const Color(0xFF1B5E20),
                             borderRadius: BorderRadius.circular(24),
                             boxShadow: [
+                              // ignore: deprecated_member_use
                               BoxShadow(color: Colors.green.withOpacity(0.3),
                                   blurRadius: 20, offset: const Offset(0, 8)),
                             ],

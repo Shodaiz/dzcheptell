@@ -87,6 +87,7 @@ class _RfidScannerScreenState extends State<RfidScannerScreen> {
             left: 0,
             right: 0,
             child: Container(
+              // ignore: deprecated_member_use
               color: Colors.black.withOpacity(0.6),
               padding: const EdgeInsets.all(20),
               child: Column(
@@ -134,6 +135,7 @@ class _ScannerOverlayPainter extends CustomPainter {
     final double bottom = top + scanAreaSize;
 
     // Fond sombre
+    // ignore: deprecated_member_use
     final backgroundPaint = Paint()..color = Colors.black.withOpacity(0.55);
     canvas.drawRect(Rect.fromLTWH(0, 0, size.width, top), backgroundPaint);
     canvas.drawRect(Rect.fromLTWH(0, bottom, size.width, size.height - bottom), backgroundPaint);

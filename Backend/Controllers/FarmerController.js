@@ -71,10 +71,12 @@ exports.getMyAnimals = async (req, res) => {
 };
 
 // POST /api/farmer/animals
-
+// Crée un animal dans la ferme unique du farmer
+// Champs : species (obligatoire), gender, birthDate, weight, notes, rfidCode (optionnel)
+// Retourne : id + rfidCode de l'animal créé
 exports.createAnimal = async (req, res) => {
   const username = req.user.username;
-  const {rfidCode, species, gender, birthDate, weight, notes } = req.body;
+  const { rfidCode, species, gender, birthDate, weight, notes } = req.body;
 
   if (!species)
     return res.status(400).json({ message: 'Le champ species est obligatoire' });
@@ -83,6 +85,7 @@ exports.createAnimal = async (req, res) => {
     const [users] = await db.query('SELECT id FROM users WHERE username = ?', [username]);
     const farmer  = users[0];
 
+    // Un farmer n'a qu'une seule ferme — on la récupère automatiquement
     const [farms] = await db.query(
       'SELECT id FROM farms WHERE owner_id = ? LIMIT 1', [farmer.id]
     );
@@ -91,7 +94,7 @@ exports.createAnimal = async (req, res) => {
 
     const farmId = farms[0].id;
 
-    // Gérer le tag RFID
+    // Gérer le tag RFID (optionnel)
     let rfidTagId = null;
     if (rfidCode && rfidCode.trim() !== '') {
       const [existTag] = await db.query(
@@ -120,7 +123,7 @@ exports.createAnimal = async (req, res) => {
       message: 'Animal créé avec succès',
       animal: {
         id:        result.insertId,
-        rfidCode:  rfidCode?.trim(),
+        rfidCode:  rfidCode?.trim() || null,
         species:   species.trim(),
         gender:    gender || 'Unknown',
         birthDate: birthDate || null,

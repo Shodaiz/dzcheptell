@@ -4,7 +4,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../services/api_service.dart';
 import '../services/local_db_service.dart';
 import '../services/sync_service.dart';
-import '../services/app_localizations.dart';
 import '../widgets/translated_widget.dart';
 import 'login_screen.dart';
 import 'uhf_scanner_screen.dart';
@@ -291,7 +290,7 @@ class _HomeControllerState extends State<HomeController> with TranslatedWidget {
                 ),
                 const SizedBox(height: 16),
                 DropdownButtonFormField<int>(
-                  value: _farmId,
+                  initialValue: _farmId,
                   decoration: InputDecoration(
                     labelText: tr('farm_to_control'),
                     prefixIcon: const Icon(Icons.home),
@@ -593,7 +592,7 @@ class _HomeControllerState extends State<HomeController> with TranslatedWidget {
           ),
           const SizedBox(height: 24),
           DropdownButtonFormField<int>(
-            value: _farmId,
+            initialValue: _farmId,
             decoration: InputDecoration(
               labelText: tr('farm_concerned'),
               prefixIcon: const Icon(Icons.home),

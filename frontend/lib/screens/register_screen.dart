@@ -255,8 +255,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     setState(() => _obscureConfirm = !_obscureConfirm),
                 validator: (v) {
                   if (v == null || v.isEmpty) return 'Champ requis';
-                  if (v != _passwordCtrl.text)
+                  if (v != _passwordCtrl.text) {
                     return 'Les mots de passe ne correspondent pas';
+                  }
                   return null;
                 },
               ),
@@ -320,6 +321,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
+          // ignore: deprecated_member_use
           color: isSelected ? color.withOpacity(0.08) : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
         ),

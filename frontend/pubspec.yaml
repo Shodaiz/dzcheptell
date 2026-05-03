@@ -1,4 +1,4 @@
-name: DZcheptel
+name: dzcheptel
 description: Système de traçabilité animale DZcheptel
 
 publish_to: 'none'
@@ -48,6 +48,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_launcher_icons: ^0.13.1
+  flutter_lints: ^6.0.0
 
 flutter_launcher_icons:
   android: true

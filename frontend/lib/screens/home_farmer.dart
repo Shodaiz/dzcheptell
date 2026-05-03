@@ -3,12 +3,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../services/api_service.dart';
 import '../services/local_db_service.dart';
 import '../services/sync_service.dart';
-import '../services/app_localizations.dart';
 import '../widgets/app_widgets.dart';
 import '../widgets/translated_widget.dart';
 import 'login_screen.dart';
 import 'animal_form_screen.dart';
-import '../services/notification_service.dart';
 import 'audit_log_screen.dart';
 import 'dashboard_screen.dart';
 import 'notifications_screen.dart';
@@ -262,6 +260,7 @@ class _HomeFarmerState extends State<HomeFarmer> with TranslatedWidget {
               borderRadius: BorderRadius.circular(20),
               boxShadow: [
                 BoxShadow(
+                    // ignore: deprecated_member_use
                     color: Colors.green.withOpacity(0.3),
                     blurRadius: 12,
                     offset: const Offset(0, 6)),
